@@ -1,0 +1,174 @@
+{% extends 'students/base_student.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Academics</h2>
+
+<hr>
+
+<h5>Student Information</h5>
+
+<div class="row mt-3">
+
+<div class="col-md-4">
+<p>
+<strong>Register No:</strong><br>
+{{ student.reg_no }}
+</p>
+</div>
+
+<div class="col-md-4">
+<p>
+<strong>Course:</strong><br>
+{{ student.course.name }}
+</p>
+</div>
+
+<div class="col-md-4">
+<p>
+<strong>Semester:</strong><br>
+Semester {{ student.semester }}
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- IA MARKS -->
+
+<div class="card-box mt-4">
+
+<h2>IA Marks</h2>
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead>
+
+<tr>
+
+<th>Subject Code</th>
+
+<th>Subject</th>
+
+<th>IA1</th>
+
+<th>IA2</th>
+
+<th>Average</th>
+
+<th>Updated By</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in academic_data %}
+
+<tr>
+
+<td>{{ a.subject_code }}</td>
+
+<td>{{ a.subject }}</td>
+
+<td>{{ a.ia1|default:"NULL" }}</td>
+
+<td>{{ a.ia2|default:"NULL" }}</td>
+
+<td>{{ a.avg|default:"NULL" }}</td>
+
+<td>
+{{ a.updated_by_marks|default:"NULL" }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- ATTENDANCE -->
+
+<div class="card-box mt-4">
+
+<h2>Attendance</h2>
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead>
+
+<tr>
+
+<th>Subject Code</th>
+
+<th>Subject</th>
+
+<th>Total Classes</th>
+
+<th>Attended</th>
+
+<th>Percentage</th>
+
+<th>Updated By</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in academic_data %}
+
+<tr>
+
+<td>{{ a.subject_code }}</td>
+
+<td>{{ a.subject }}</td>
+
+<td>
+{{ a.total_classes|default:"NULL" }}
+</td>
+
+<td>
+{{ a.attended_classes|default:"NULL" }}
+</td>
+
+<td>
+
+{% if a.percentage %}
+
+{{ a.percentage }}%
+{{ attendance.percentage|floatformat:0 }}
+{% else %}
+
+NULL
+
+{% endif %}
+
+</td>
+
+<td>
+{{ a.updated_by_attendance|default:"NULL" }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

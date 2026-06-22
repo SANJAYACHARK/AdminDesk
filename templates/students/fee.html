@@ -1,0 +1,55 @@
+{% extends 'students/base_student.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Fee Details</h2>
+
+<hr>
+
+<h4>Total Fee: ₹{{ fee.total_fee }}</h4>
+
+<h4>Balance: ₹{{ fee.balance }}</h4>
+
+</div>
+
+<div class="card-box">
+
+<h3>Fee History</h3>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+<th>Date & Time</th>
+<th>Fee Paid</th>
+<th>Balance</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for f in fee_history %}
+
+<tr>
+
+<td>{{ f.created_at }}</td>
+
+<td>₹{{ f.amount_paid }}</td>
+
+<td>₹{{ f.balance }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

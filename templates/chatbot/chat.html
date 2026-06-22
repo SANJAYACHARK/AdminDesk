@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <title>AdminDesk Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .chat-container {
+            width: 500px;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .chat-box {
+            background: white;
+            padding: 15px;
+            height: 400px;
+            overflow-y: scroll;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        .user {
+            text-align: right;
+            margin: 10px;
+        }
+
+        .bot {
+            text-align: left;
+            margin: 10px;
+        }
+
+        .msg {
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 70%;
+        }
+
+        .user .msg {
+            background: #007bff;
+            color: white;
+        }
+
+        .bot .msg {
+            background: #e4e6eb;
+        }
+
+        .input-box {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+
+    <h2 style="text-align:center;">AdminDesk 🤖</h2>
+
+    <div class="chat-box">
+
+        {% for chat in chats %}
+            <div class="user">
+                <div class="msg">{{ chat.message }}</div>
+            </div>
+
+            <div class="bot">
+                <div class="msg">{{ chat.response }}</div>
+            </div>
+        {% empty %}
+            <p>No messages yet. Start chatting!</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="input-box">
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="query" placeholder="Ask something..." style="width:75%;">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Auto scroll to latest -->
+<script>
+    var chatBox = document.querySelector('.chat-box');
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+
+</body>
+{% endblock %}
+</html>

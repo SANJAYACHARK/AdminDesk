@@ -1,0 +1,564 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2f4156;
+    --secondary:#c8d9e6;
+    --white:#ffffff;
+    --hover:#3f5873;
+    --light:#eef4f8;
+}
+
+body{
+    background:var(--secondary);
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:var(--primary);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px 15px;
+    color:white;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:14px 18px;
+    margin-bottom:12px;
+    border-radius:14px;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateX(5px);
+}
+
+.logout-btn{
+    background:#dc3545;
+}
+
+.logout-btn:hover{
+    background:#bb2d3b !important;
+}
+
+/* MAIN CONTENT */
+
+.main-content{
+    margin-left:280px;
+    padding:30px;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.topbar h2{
+    color:var(--primary);
+    font-weight:bold;
+}
+
+.student-info{
+    display:flex;
+    gap:25px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.info-box{
+    background:var(--secondary);
+    padding:12px 20px;
+    border-radius:14px;
+    min-width:180px;
+}
+
+/* CARDS */
+
+.custom-card{
+    background:white;
+    border:none;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+/* TABLE */
+
+.table{
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.table thead{
+    background:var(--primary);
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f5f8fb;
+}
+
+/* BUTTON */
+
+.custom-btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    transition:0.3s;
+}
+
+.custom-btn:hover{
+    background:var(--hover);
+    transform:translateY(-2px);
+}
+
+/* MEMO */
+
+.memo-item{
+    background:white;
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:0.3s;
+    border-left:5px solid var(--primary);
+}
+
+.memo-item:hover{
+    transform:translateX(5px);
+}
+
+.memo-unread{
+    font-weight:bold;
+}
+
+.memo-urgent{
+    border-left:5px solid red;
+    color:red;
+    font-weight:bold;
+}
+
+/* CHATBOT */
+
+.chat-container{
+    background:white;
+    border-radius:20px;
+    height:600px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.08);
+}
+
+.chat-header{
+    background:var(--primary);
+    color:white;
+    padding:18px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.chat-body{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    background:#f7f9fb;
+}
+
+.chat-message{
+    padding:14px 18px;
+    border-radius:18px;
+    margin-bottom:15px;
+    max-width:75%;
+}
+
+.user-message{
+    background:var(--primary);
+    color:white;
+    margin-left:auto;
+}
+
+.bot-message{
+    background:var(--secondary);
+    color:black;
+}
+
+.chat-input{
+    padding:18px;
+    background:white;
+    display:flex;
+    gap:10px;
+}
+
+.chat-input input{
+    flex:1;
+    border:none;
+    background:#eef2f5;
+    border-radius:14px;
+    padding:14px;
+    outline:none;
+}
+
+</style>
+
+<div class="sidebar">
+
+    <div class="logo">
+        AdminDesk
+    </div>
+
+    <a href="#">🏠 Home</a>
+
+    <a href="#fee-section">💳 Fee</a>
+
+    <a href="#academic-section">📚 Academics</a>
+
+    <a href="#memo-section">📩 Memo</a>
+
+    <a href="#chatbot-section">🤖 Chatbot</a>
+
+    <a href="/accounts/logout/" class="logout-btn">
+        🚪 Logout
+    </a>
+
+</div>
+
+<div class="main-content">
+
+    <!-- TOP -->
+
+    <div class="topbar">
+
+        <h2>
+            Welcome {{ request.user.full_name }}
+        </h2>
+
+        <hr>
+
+        <div class="student-info">
+
+            <div class="info-box">
+                <strong>Register No</strong><br>
+                {{ student.reg_no }}
+            </div>
+
+            <div class="info-box">
+                <strong>Course</strong><br>
+                {{ student.course }}
+            </div>
+
+            <div class="info-box">
+                <strong>Semester</strong><br>
+                {{ student.semester }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FEE -->
+
+    <div class="custom-card" id="fee-section">
+
+        <h3 class="mb-4">Fee Details</h3>
+
+        <div class="row mb-4">
+
+            <div class="col-md-6">
+
+                <div class="info-box">
+
+                    <strong>Total Year's Fee</strong><br>
+                    ₹{{ fee.total_fee }}
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="info-box">
+
+                    <strong>Fee Balance</strong><br>
+                    ₹{{ fee.balance }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <h5>Fee Paid History</h5>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Fee Paid</th>
+                    <th>Balance</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for f in fee_history %}
+
+                <tr>
+                    <td>{{ f.created_at }}</td>
+                    <td>₹{{ f.amount_paid }}</td>
+                    <td>₹{{ f.balance }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <h5 class="mt-5">Fine Details</h5>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+                    <th>Fine</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for fine in fines %}
+
+                <tr>
+
+                    <td>{{ fine.reason }}</td>
+
+                    <td>₹{{ fine.amount }}</td>
+
+                    <td>
+                        {% if fine.paid %}
+                            Paid
+                        {% else %}
+                            Unpaid
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ACADEMICS -->
+
+    <div class="custom-card" id="academic-section">
+
+        <h3 class="mb-4">Academics</h3>
+
+        <h5>IA Marks</h5>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+                    <th>Subject</th>
+                    <th>IA-1</th>
+                    <th>IA-2</th>
+                    <th>Average</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for m in marks %}
+
+                <tr>
+
+                    <td>{{ m.subject }}</td>
+
+                    <td>{{ m.ia1 }}</td>
+
+                    <td>{{ m.ia2 }}</td>
+
+                    <td>{{ m.average }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <h5 class="mt-5">Attendance</h5>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+                    <th>Subject</th>
+                    <th>Total Classes</th>
+                    <th>Classes Attended</th>
+                    <th>Percentage</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for a in attendance %}
+
+                <tr>
+
+                    <td>{{ a.subject }}</td>
+
+                    <td>{{ a.total_classes }}</td>
+
+                    <td>{{ a.attended_classes }}</td>
+
+                    <td>{{ a.percentage }}%</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- MEMO -->
+
+    <div class="custom-card" id="memo-section">
+
+        <h3 class="mb-4">Memos</h3>
+
+        {% for memo in memos %}
+
+        <div class="
+            memo-item
+            {% if not memo.is_read %}memo-unread{% endif %}
+            {% if memo.priority == 'URGENT' %}memo-urgent{% endif %}
+        ">
+
+            <h5>{{ memo.title }}</h5>
+
+            <p>{{ memo.message|truncatewords:20 }}</p>
+
+            <small>
+                {{ memo.created_at }}
+            </small>
+
+        </div>
+
+        {% empty %}
+
+        <p>No memos available</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CHATBOT -->
+
+    <div class="custom-card" id="chatbot-section">
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                AdminDesk AI Assistant 🤖
+            </div>
+
+            <div class="chat-body">
+
+                <div class="chat-message bot-message">
+                    Hello {{ request.user.full_name }},
+                    how can I help you today?
+                </div>
+
+                {% if response %}
+
+                <div class="chat-message user-message">
+                    {{ query }}
+                </div>
+
+                <div class="chat-message bot-message">
+                    {{ response|safe }}
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="chat-input">
+
+                    <input
+                        type="text"
+                        name="query"
+                        placeholder="Ask about marks, fees, attendance..."
+                    >
+
+                    <button type="submit" class="custom-btn">
+                        Send
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

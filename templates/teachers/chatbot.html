@@ -1,0 +1,91 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Teacher AI Chatbot 🤖</h2>
+
+<hr>
+
+<div style="
+height:450px;
+overflow-y:auto;
+background:#f5f7fa;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+">
+
+{% if query %}
+
+<div style="
+background:#2f4156;
+color:white;
+padding:12px;
+border-radius:15px;
+margin-bottom:15px;
+width:fit-content;
+margin-left:auto;
+max-width:80%;
+">
+
+{{ query }}
+
+</div>
+
+{% endif %}
+
+{% if response %}
+
+<div style="
+background:#c8d9e6;
+padding:12px;
+border-radius:15px;
+width:fit-content;
+max-width:80%;
+">
+
+{{ response|safe }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<form method="POST" action="">
+
+{% csrf_token %}
+
+<div class="d-flex gap-2">
+
+<input
+type="text"
+name="query"
+class="form-control"
+placeholder="Ask something..."
+style="
+border:none;
+border-radius:14px;
+padding:14px;
+"
+required
+>
+
+<button
+type="submit"
+class="custom-btn"
+>
+
+Send
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

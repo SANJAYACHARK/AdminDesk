@@ -1,0 +1,114 @@
+{% extends 'students/base_student.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>
+Welcome {{ request.user.full_name }}
+</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h5>Register No</h5>
+
+<p>{{ student.reg_no }}</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h5>Course</h5>
+
+<p>{{ student.course }}</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h5>Semester</h5>
+
+<p>{{ student.semester }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h4>🤖 AI Chatbot</h4>
+
+<p>
+Ask about fees, attendance,
+marks, timetable and memos.
+</p>
+
+<a href="/students/chatbot/" class="custom-btn">
+Open Chatbot
+</a>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h4>📚 Academics</h4>
+
+<p>
+View IA marks and attendance.
+</p>
+
+<a href="/students/academics/" class="custom-btn">
+Open
+</a>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-box">
+
+<h4>💳 Fees</h4>
+
+<p>
+Check fee balance and payment history.
+</p>
+
+<a href="/students/fee/" class="custom-btn">
+Open
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

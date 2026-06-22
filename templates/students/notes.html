@@ -1,0 +1,52 @@
+{% extends 'students/base_student.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Study Notes</h2>
+
+<hr>
+
+<div class="row">
+
+{% for n in notes %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card-box">
+
+<h4>{{ n.subject }}</h4>
+
+<p>
+
+Uploaded By:
+{{ n.teacher.user.full_name }}
+
+</p>
+
+<a
+href="{{ n.file.url }}"
+target="_blank"
+class="custom-btn"
+>
+
+Open File
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>No notes uploaded yet.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

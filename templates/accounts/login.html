@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AdminDesk</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(
+                135deg,
+                #2f4156,
+                #c8d9e6
+            );
+        }
+
+        .login-container{
+
+            width:380px;
+            background:white;
+            padding:40px;
+            border-radius:25px;
+
+            box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+
+            text-align:center;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+            color:#2f4156;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            color:gray;
+            margin-bottom:35px;
+            font-size:14px;
+        }
+
+        .input-group{
+            margin-bottom:20px;
+        }
+
+        input{
+
+            width:100%;
+            padding:14px;
+
+            border:none;
+            outline:none;
+
+            background:#f2f5f8;
+
+            border-radius:14px;
+
+            font-size:15px;
+
+            transition:0.3s;
+        }
+
+        input:focus{
+
+            background:#e7eef5;
+
+            box-shadow:0px 0px 0px 3px rgba(47,65,86,0.15);
+        }
+
+        button{
+
+            width:100%;
+            padding:14px;
+
+            border:none;
+
+            background:#2f4156;
+
+            color:white;
+
+            font-size:16px;
+
+            border-radius:14px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#3f5873;
+
+            transform:translateY(-2px);
+
+            box-shadow:0px 8px 20px rgba(47,65,86,0.3);
+        }
+
+        .error-message{
+
+            margin-top:15px;
+
+            background:#ffe5e5;
+
+            color:red;
+
+            padding:10px;
+
+            border-radius:12px;
+
+            font-size:14px;
+        }
+
+        .footer{
+
+            margin-top:25px;
+
+            color:gray;
+
+            font-size:13px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            AdminDesk
+            <br><br>
+        </div>
+
+        
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter Username"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        {% for message in messages %}
+
+            <div class="error-message">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        <div class="footer">
+            © 2026 AdminDesk
+        </div>
+
+    </div>
+
+</body>
+</html>

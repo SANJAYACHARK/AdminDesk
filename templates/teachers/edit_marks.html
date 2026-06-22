@@ -1,0 +1,52 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Edit Marks</h2>
+
+<hr>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Subject</label>
+
+<input
+type="text"
+value="{{ mark.subject }}"
+class="form-control mb-3"
+disabled
+>
+
+<label>IA 1</label>
+
+<input
+type="number"
+name="ia1"
+value="{{ mark.ia1 }}"
+class="form-control mb-3"
+>
+
+<label>IA 2</label>
+
+<input
+type="number"
+name="ia2"
+value="{{ mark.ia2 }}"
+class="form-control mb-4"
+>
+
+<button type="submit" class="custom-btn">
+
+Update Marks
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

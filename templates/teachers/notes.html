@@ -1,0 +1,111 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Manage Notes 📁</h2>
+
+<hr>
+
+<form method="POST"
+action="{% url 'upload_notes' %}"
+enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Subject</label>
+
+<input
+type="text"
+name="subject"
+class="form-control"
+required
+>
+
+</div>
+
+<div class="mb-4">
+
+<label>Upload File</label>
+
+<input
+type="file"
+name="file"
+class="form-control"
+required
+>
+
+</div>
+
+<button type="submit" class="custom-btn">
+
+Upload Notes
+
+</button>
+
+</form>
+
+</div>
+
+<div class="card-box">
+
+<h3>Your Uploaded Notes</h3>
+
+<hr>
+
+<table class="table table-hover">
+
+<tr>
+
+<th>Subject</th>
+
+<th>File</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for n in notes %}
+
+<tr>
+
+<td>{{ n.subject }}</td>
+
+<td>
+
+<a
+href="{{ n.file.url }}"
+target="_blank"
+>
+
+Open File
+
+</a>
+
+</td>
+
+<td>
+
+<a
+href="/teachers/delete-note/{{ n.id }}/"
+class="btn btn-danger"
+>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

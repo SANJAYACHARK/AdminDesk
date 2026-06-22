@@ -1,0 +1,197 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>{{ student.user.full_name }}</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<p>
+<strong>Reg No:</strong><br>
+{{ student.reg_no }}
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<p>
+<strong>Course:</strong><br>
+{{ student.course.name }}
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<p>
+<strong>Semester:</strong><br>
+Semester {{ student.semester }}
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card-box mt-4">
+
+<h3>Academic Records</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead>
+
+<tr>
+
+<th>Code</th>
+<th>Subject</th>
+
+<th>IA1</th>
+
+<th>IA2</th>
+
+<th>Average</th>
+
+<th>Total Classes</th>
+
+<th>Attended</th>
+
+<th>Percentage</th>
+
+<th>Save</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for data in student_data %}
+
+<tr>
+
+<td>
+
+{{ data.subject_code }}
+
+</td>
+
+<td>
+
+{{ data.subject }}
+
+</td>
+
+<td>
+
+<input
+type="number"
+name="ia1_{{ data.subject }}"
+class="form-control"
+value="{{ data.mark.ia1|default:'' }}"
+>
+
+</td>
+
+<td>
+
+<input
+type="number"
+name="ia2_{{ data.subject }}"
+class="form-control"
+value="{{ data.mark.ia2|default:'' }}"
+>
+
+</td>
+
+<td>
+
+{% if data.mark %}
+
+{{ data.mark.avg }}
+
+{% else %}
+
+NULL
+
+{% endif %}
+
+</td>
+
+<td>
+
+<input
+type="number"
+name="total_{{ data.subject }}"
+class="form-control"
+value="{{ data.attendance.total_classes|default:'' }}"
+>
+
+</td>
+
+<td>
+
+<input
+type="number"
+name="attended_{{ data.subject }}"
+class="form-control"
+value="{{ data.attendance.attended_classes|default:'' }}"
+>
+
+</td>
+
+<td>
+
+{% if data.attendance %}
+
+{{ data.attendance.percentage }}%
+
+{% else %}
+
+NULL
+
+{% endif %}
+
+</td>
+
+<td>
+
+<button
+type="submit"
+name="save_subject"
+value="{{ data.subject }}"
+class="custom-btn"
+>
+
+Save
+
+</button>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</form>
+
+</div>
+
+{% endblock %}

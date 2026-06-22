@@ -1,0 +1,49 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Students</h2>
+
+{% for sem, sem_students in semester_students.items %}
+
+<div class="card-box">
+
+<h4>Semester {{ sem }}</h4>
+
+<table class="table table-hover">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Gender</th>
+<th>Phone</th>
+<th>Email</th>
+
+</tr>
+
+{% for s in sem_students %}
+
+<tr onclick="window.location='{% url 'student_detail' student_id=s.id %}'">
+
+<td>{{ s.reg_no }}</td>
+
+<td>{{ s.user.full_name }}</td>
+
+<td>{{ s.user.gender }}</td>
+
+<td>{{ s.user.phone }}</td>
+
+<td>{{ s.user.email }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

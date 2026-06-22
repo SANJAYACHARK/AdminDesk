@@ -1,0 +1,47 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>
+
+Welcome
+
+{{ request.user.full_name }}
+
+</h2>
+
+<hr>
+
+
+
+<p><strong>Lecturer ID:</strong> {{ teacher.lecturer_id }}</p>
+
+<p><strong>Department:</strong> {{ teacher.department.name }}</p>
+
+
+
+</div>
+
+<div class="card-box">
+
+<h3>AI Chatbot </h3>
+
+<p>
+
+Ask about students,
+attendance,
+memos and academics.
+
+</p>
+
+<a href="/teachers/chatbot/" class="custom-btn">
+
+Open Chatbot
+
+</a>
+
+</div>
+
+{% endblock %}

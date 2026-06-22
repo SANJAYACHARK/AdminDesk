@@ -1,0 +1,125 @@
+{% extends 'students/base_student.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>AdminDesk AI Assistant 🤖</h2>
+
+<hr>
+
+<div id="chat-box" style="
+height:550px;
+overflow-y:auto;
+background:#f5f7fa;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+">
+
+{% for chat in chat_history %}
+
+<!-- USER MESSAGE -->
+
+<div style="
+display:flex;
+justify-content:end;
+margin-bottom:15px;
+">
+
+<div style="
+background:#2f4156;
+color:white;
+padding:14px 18px;
+border-radius:18px;
+max-width:70%;
+word-wrap:break-word;
+">
+
+{{ chat.question }}
+
+</div>
+
+</div>
+
+<!-- BOT MESSAGE -->
+
+<div style="
+display:flex;
+justify-content:start;
+margin-bottom:25px;
+">
+
+<div style="
+background:#c8d9e6;
+padding:14px 18px;
+border-radius:18px;
+max-width:70%;
+word-wrap:break-word;
+">
+
+{{ chat.answer|safe }}
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div style="
+text-align:center;
+margin-top:100px;
+color:gray;
+">
+
+<h4>Start chatting with AdminDesk AI 🤖</h4>
+
+<p>
+Ask about fees, attendance, marks,
+memos, timetable and notes.
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="d-flex gap-2">
+
+<input
+type="text"
+name="query"
+class="form-control"
+placeholder="Ask something..."
+style="
+border:none;
+border-radius:15px;
+padding:15px;
+"
+required
+>
+
+<button type="submit" class="custom-btn">
+Send
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+var chatBox = document.getElementById("chat-box");
+
+chatBox.scrollTop = chatBox.scrollHeight;
+
+</script>
+
+{% endblock %}

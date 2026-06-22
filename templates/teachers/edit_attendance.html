@@ -1,0 +1,52 @@
+{% extends 'teachers/base_teacher.html' %}
+
+{% block content %}
+
+<div class="card-box">
+
+<h2>Edit Attendance</h2>
+
+<hr>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Subject</label>
+
+<input
+type="text"
+value="{{ attendance.subject }}"
+class="form-control mb-3"
+disabled
+>
+
+<label>Total Classes</label>
+
+<input
+type="number"
+name="total_classes"
+value="{{ attendance.total_classes }}"
+class="form-control mb-3"
+>
+
+<label>Attended Classes</label>
+
+<input
+type="number"
+name="attended_classes"
+value="{{ attendance.attended_classes }}"
+class="form-control mb-4"
+>
+
+<button type="submit" class="custom-btn">
+
+Update Attendance
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
